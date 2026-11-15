@@ -1,0 +1,8 @@
+bench,case,variant,n,metric,reps,min,median,max
+07_threads,false_sharing,one_thread_alone,1,ns_per_op,9,1.2539,1.2614,1.3465
+07_threads,false_sharing,two_threads_same_line,2,ns_per_op,9,12.1320,12.2710,12.5971
+07_threads,false_sharing,two_threads_alignas64,2,ns_per_op,9,1.2634,1.2934,1.3286
+07_threads,queue,mutex_queue,4000000,ns_per_op,9,37.0069,38.2582,38.5195
+07_threads,queue,spsc_ring_same_line,4000000,ns_per_op,9,2.7829,2.8926,3.0516
+07_threads,queue,spsc_ring_alignas64,4000000,ns_per_op,9,4.2880,4.4479,4.8801
+07_threads,queue,spsc_ring_cached_index,4000000,ns_per_op,9,1.6302,2.4872,3.0069

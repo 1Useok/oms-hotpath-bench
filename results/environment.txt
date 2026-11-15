@@ -1,0 +1,20 @@
+date:      2026-11-11 02:52:07 +0900
+cpu:       AMD Ryzen 5 7500F 6-Core Processor
+cores:     6 cores x 2 threads
+caches:
+    NAME ONE-SIZE ALL-SIZE WAYS LEVEL COHERENCY-SIZE
+    L1d       32K     192K    8     1             64
+    L1i       32K     192K    8     1             64
+    L2         1M       6M    8     2             64
+    L3        32M      32M   16     3             64
+memory:    15Gi (visible to WSL2)
+kernel:    6.6.114.1-microsoft-standard-WSL2
+os:        Ubuntu 24.04.5 LTS on WSL2 (Windows 11 host)
+compiler:  g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+glibc:     ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39
+flags:     -std=c++20 -O2   (07_threads: + -pthread)
+pinning:   taskset -c 4 (single-thread benches); cpu 2 and cpu 4 (07_threads)
+clock:     std::chrono::steady_clock, clocksource tsc
+thp:       always [madvise] never
+reps:      9 per measurement, suite runs: 2
+date:      2026-11-15 18:13:23 +0900  (ONLY="09 10": kernel 6.6.114.1-microsoft-standard-WSL2, g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, reps 9, suite runs 2)

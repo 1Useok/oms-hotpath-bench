@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/
+*.o
+a.out
+*.out
+.vscode/

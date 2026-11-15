@@ -1,0 +1,511 @@
+[01] order lookup by id   sizeof(Order)=32   timer overhead: median 20 ns, min 10 ns
+  insert         n=1000000   unordered_map_no_reserve p50    30  p99   1513  p99.9    2735  max   8385176 (worst rep 14454348) ns
+  insert         n=1000000   unordered_map_reserved   p50    30  p99   1543  p99.9    2835  max    120028 (worst rep 11216443) ns
+  insert         n=1000000   dense_vector_prealloc    p50    20  p99     30  p99.9      31  max     44585 (worst rep 5380982) ns
+  n=1000  bytes: dense_vector=32000  flat_table=65536  unordered_map>=48000 (nodes only)
+  uniform        n=1000      unordered_map                 1.47 ns/op  (min 1.46, max 1.78)  x1.00
+  uniform        n=1000      flat_table                    0.79 ns/op  (min 0.77, max 1.17)  x1.87
+  uniform        n=1000      dense_vector                  0.52 ns/op  (min 0.51, max 0.56)  x2.83
+  uniform_chained n=1000      unordered_map                 8.12 ns/op  (min 8.07, max 8.59)  x1.00
+  uniform_chained n=1000      flat_table                    3.82 ns/op  (min 3.78, max 4.26)  x2.13
+  uniform_chained n=1000      dense_vector                  2.10 ns/op  (min 2.08, max 2.32)  x3.87
+  recent         n=1000      unordered_map                 1.47 ns/op  (min 1.43, max 1.84)  x1.00
+  recent         n=1000      flat_table                    1.09 ns/op  (min 1.08, max 1.39)  x1.35
+  recent         n=1000      dense_vector                  0.50 ns/op  (min 0.50, max 0.63)  x2.92
+  n=10000  bytes: dense_vector=320000  flat_table=1048576  unordered_map>=480000 (nodes only)
+  uniform        n=10000     unordered_map                 1.79 ns/op  (min 1.77, max 2.26)  x1.00
+  uniform        n=10000     flat_table                    1.21 ns/op  (min 1.19, max 1.48)  x1.48
+  uniform        n=10000     dense_vector                  0.60 ns/op  (min 0.58, max 0.78)  x2.98
+  uniform_chained n=10000     unordered_map                12.98 ns/op  (min 12.53, max 14.36)  x1.00
+  uniform_chained n=10000     flat_table                    6.92 ns/op  (min 6.56, max 7.68)  x1.88
+  uniform_chained n=10000     dense_vector                  4.24 ns/op  (min 3.97, max 4.90)  x3.06
+  recent         n=10000     unordered_map                 1.55 ns/op  (min 1.51, max 1.63)  x1.00
+  recent         n=10000     flat_table                    0.95 ns/op  (min 0.94, max 0.97)  x1.63
+  recent         n=10000     dense_vector                  0.52 ns/op  (min 0.52, max 0.53)  x2.97
+  n=100000  bytes: dense_vector=3200000  flat_table=8388608  unordered_map>=4800000 (nodes only)
+  uniform        n=100000    unordered_map                 4.20 ns/op  (min 3.55, max 5.44)  x1.00
+  uniform        n=100000    flat_table                    2.92 ns/op  (min 1.84, max 3.67)  x1.44
+  uniform        n=100000    dense_vector                  1.51 ns/op  (min 1.07, max 2.25)  x2.77
+  uniform_chained n=100000    unordered_map                32.32 ns/op  (min 30.54, max 78.88)  x1.00
+  uniform_chained n=100000    flat_table                   20.39 ns/op  (min 19.86, max 23.27)  x1.58
+  uniform_chained n=100000    dense_vector                 13.77 ns/op  (min 13.11, max 15.02)  x2.35
+  recent         n=100000    unordered_map                 3.17 ns/op  (min 2.27, max 5.63)  x1.00
+  recent         n=100000    flat_table                    2.54 ns/op  (min 1.35, max 3.43)  x1.25
+  recent         n=100000    dense_vector                  1.08 ns/op  (min 0.65, max 1.78)  x2.93
+  n=1000000  bytes: dense_vector=32000000  flat_table=67108864  unordered_map>=48000000 (nodes only)
+  uniform        n=1000000   unordered_map                19.90 ns/op  (min 19.02, max 21.41)  x1.00
+  uniform        n=1000000   flat_table                    7.08 ns/op  (min 6.90, max 9.18)  x2.81
+  uniform        n=1000000   dense_vector                  5.02 ns/op  (min 4.87, max 5.66)  x3.96
+  uniform_chained n=1000000   unordered_map               168.82 ns/op  (min 158.01, max 196.58)  x1.00
+  uniform_chained n=1000000   flat_table                   91.84 ns/op  (min 83.76, max 101.84)  x1.84
+  uniform_chained n=1000000   dense_vector                 74.59 ns/op  (min 58.92, max 98.28)  x2.26
+  recent         n=1000000   unordered_map                13.69 ns/op  (min 13.21, max 15.02)  x1.00
+  recent         n=1000000   flat_table                    5.14 ns/op  (min 4.80, max 6.78)  x2.66
+  recent         n=1000000   dense_vector                  3.47 ns/op  (min 3.27, max 4.72)  x3.94
+  n=4000000  bytes: dense_vector=128000000  flat_table=268435456  unordered_map>=192000000 (nodes only)
+  uniform        n=4000000   unordered_map                27.59 ns/op  (min 25.57, max 31.16)  x1.00
+  uniform        n=4000000   flat_table                   10.34 ns/op  (min 9.51, max 11.60)  x2.67
+  uniform        n=4000000   dense_vector                  7.94 ns/op  (min 7.57, max 9.98)  x3.47
+  uniform_chained n=4000000   unordered_map               234.54 ns/op  (min 226.27, max 239.08)  x1.00
+  uniform_chained n=4000000   flat_table                  120.73 ns/op  (min 117.66, max 124.91)  x1.94
+  uniform_chained n=4000000   dense_vector                111.85 ns/op  (min 106.52, max 114.80)  x2.10
+  recent         n=4000000   unordered_map                16.72 ns/op  (min 15.35, max 17.13)  x1.00
+  recent         n=4000000   flat_table                    6.85 ns/op  (min 6.55, max 7.63)  x2.44
+  recent         n=4000000   dense_vector                  4.12 ns/op  (min 3.87, max 4.23)  x4.05
+[02] price levels   ops: 40% add, 40% reduce/remove, 20% read best
+  near_best      n=10        std_map                      12.76 ns/op  (min 12.45, max 13.58)  x1.00
+  near_best      n=10        sorted_vector                 9.18 ns/op  (min 8.78, max 9.49)  x1.39
+  near_best      n=10        flat_ladder                   4.15 ns/op  (min 4.11, max 4.27)  x3.07
+  near_best      n=100       std_map                      14.98 ns/op  (min 14.73, max 15.61)  x1.00
+  near_best      n=100       sorted_vector                 9.00 ns/op  (min 8.94, max 9.52)  x1.66
+  near_best      n=100       flat_ladder                   4.20 ns/op  (min 4.10, max 4.57)  x3.56
+  near_best      n=1000      std_map                      16.88 ns/op  (min 16.55, max 17.57)  x1.00
+  near_best      n=1000      sorted_vector                 9.01 ns/op  (min 8.93, max 9.99)  x1.87
+  near_best      n=1000      flat_ladder                   4.14 ns/op  (min 4.10, max 4.37)  x4.08
+  near_best      n=10000     std_map                      19.43 ns/op  (min 19.27, max 20.80)  x1.00
+  near_best      n=10000     sorted_vector                 8.98 ns/op  (min 8.94, max 9.68)  x2.16
+  near_best      n=10000     flat_ladder                   4.11 ns/op  (min 4.07, max 4.20)  x4.72
+  near_best      n=100000    std_map                      21.33 ns/op  (min 21.14, max 22.21)  x1.00
+  near_best      n=100000    sorted_vector                 9.05 ns/op  (min 8.95, max 11.07)  x2.36
+  near_best      n=100000    flat_ladder                   4.17 ns/op  (min 4.12, max 4.70)  x5.11
+  whole_book     n=10        std_map                      16.54 ns/op  (min 16.26, max 17.88)  x1.00
+  whole_book     n=10        sorted_vector                 9.96 ns/op  (min 9.84, max 10.24)  x1.66
+  whole_book     n=10        flat_ladder                   4.96 ns/op  (min 4.93, max 5.67)  x3.33
+  whole_book     n=100       std_map                      27.14 ns/op  (min 26.69, max 28.32)  x1.00
+  whole_book     n=100       sorted_vector                19.72 ns/op  (min 19.43, max 20.78)  x1.38
+  whole_book     n=100       flat_ladder                   5.60 ns/op  (min 5.52, max 6.16)  x4.85
+  whole_book     n=1000      std_map                      32.48 ns/op  (min 31.81, max 33.87)  x1.00
+  whole_book     n=1000      sorted_vector               109.86 ns/op  (min 108.91, max 112.86)  x0.30
+  whole_book     n=1000      flat_ladder                   4.07 ns/op  (min 4.04, max 4.68)  x7.97
+  whole_book     n=10000     std_map                      56.52 ns/op  (min 55.05, max 58.08)  x1.00
+  whole_book     n=10000     sorted_vector              1015.97 ns/op  (min 1007.86, max 1023.82)  x0.06
+  whole_book     n=10000     flat_ladder                   3.46 ns/op  (min 3.45, max 3.98)  x16.33
+[03] allocation   sizeof(Order)=64   timer overhead: median 20 ns, min 10 ns per sample
+  fill           n=10000     new_delete               p50    20  p99   1593  p99.9   21090  max     24106 (worst rep 30568) ns
+  fill           n=10000     pool                     p50    20  p99     21  p99.9      30  max        41 (worst rep 8847) ns
+  churn_alloc    n=10000     new_delete               p50    20  p99     50  p99.9      81  max     20649 (worst rep 49975) ns
+  churn_alloc    n=10000     pool                     p50    20  p99     30  p99.9      40  max     23916 (worst rep 114207) ns
+  churn_free     n=10000     new_delete               p50    30  p99     50  p99.9     120  max     19071 (worst rep 56999) ns
+  churn_free     n=10000     pool                     p50    20  p99     31  p99.9      90  max     28153 (worst rep 47650) ns
+  churn_bulk   n=10000    new_delete 9.64 ns/op   pool 4.71 ns/op   (no per-op timer)
+  traverse     n=10000    new_delete_ptr 0.60   pool_ptr 0.54   pool_linear_scan 1.28 ns/live order
+  pool_build   n=10000    45.83 ns/slot (paid once at startup)
+  fill           n=100000    new_delete               p50    20  p99   1603  p99.9   21100  max     34326 (worst rep 66201) ns
+  fill           n=100000    pool                     p50    20  p99     21  p99.9      30  max     10610 (worst rep 28509) ns
+  churn_alloc    n=100000    new_delete               p50    30  p99     60  p99.9     140  max     25939 (worst rep 41329) ns
+  churn_alloc    n=100000    pool                     p50    20  p99     40  p99.9      81  max     23524 (worst rep 35923) ns
+  churn_free     n=100000    new_delete               p50    40  p99    130  p99.9     361  max     37221 (worst rep 92005) ns
+  churn_free     n=100000    pool                     p50    30  p99    121  p99.9     341  max     42331 (worst rep 126474) ns
+  churn_bulk   n=100000   new_delete 12.89 ns/op   pool 6.27 ns/op   (no per-op timer)
+  traverse     n=100000   new_delete_ptr 0.87   pool_ptr 0.81   pool_linear_scan 1.19 ns/live order
+  pool_build   n=100000   44.42 ns/slot (paid once at startup)
+  fill           n=1000000   new_delete               p50    20  p99   1653  p99.9   21000  max     64442 (worst rep 113275) ns
+  fill           n=1000000   pool                     p50    20  p99     21  p99.9      30  max     25368 (worst rep 56948) ns
+  churn_alloc    n=1000000   new_delete               p50    40  p99    260  p99.9     401  max     31220 (worst rep 62684) ns
+  churn_alloc    n=1000000   pool                     p50    30  p99    130  p99.9     361  max     34597 (worst rep 76309) ns
+  churn_free     n=1000000   new_delete               p50   141  p99    461  p99.9     581  max     45457 (worst rep 217093) ns
+  churn_free     n=1000000   pool                     p50   130  p99    401  p99.9     511  max     42050 (worst rep 89119) ns
+  churn_bulk   n=1000000  new_delete 40.04 ns/op   pool 17.00 ns/op   (no per-op timer)
+  traverse     n=1000000  new_delete_ptr 6.89   pool_ptr 6.12   pool_linear_scan 2.18 ns/live order
+  pool_build   n=1000000  45.72 ns/slot (paid once at startup)
+[04] struct layout
+  sizeof: OrderFat 152  OrderFixed 96  OrderPadded 40  OrderPacked 24  OrderHot 16  SoA 12   (alignof all = 8)
+  risk_scan      n=256       fat_aos                       0.42 ns/op  (min 0.41, max 0.60)  x1.00
+  risk_scan      n=256       fixed_aos                     0.31 ns/op  (min 0.30, max 0.33)  x1.35
+  risk_scan      n=256       padded_aos                    0.39 ns/op  (min 0.38, max 0.46)  x1.06
+  risk_scan      n=256       packed_aos                    0.39 ns/op  (min 0.39, max 0.43)  x1.07
+  risk_scan      n=256       hot_only                      0.39 ns/op  (min 0.39, max 0.41)  x1.06
+  risk_scan      n=256       soa                           0.36 ns/op  (min 0.35, max 0.38)  x1.16
+  tag_scan       n=256       fat_aos                       0.35 ns/op  (min 0.34, max 0.44)  x1.00
+  tag_scan       n=256       fixed_aos                     0.43 ns/op  (min 0.41, max 0.58)  x0.80
+  risk_scan      n=512       fat_aos                       0.48 ns/op  (min 0.47, max 0.51)  x1.00
+  risk_scan      n=512       fixed_aos                     0.39 ns/op  (min 0.39, max 0.43)  x1.20
+  risk_scan      n=512       padded_aos                    0.39 ns/op  (min 0.39, max 0.39)  x1.22
+  risk_scan      n=512       packed_aos                    0.39 ns/op  (min 0.39, max 0.43)  x1.23
+  risk_scan      n=512       hot_only                      0.39 ns/op  (min 0.39, max 0.40)  x1.21
+  risk_scan      n=512       soa                           0.36 ns/op  (min 0.36, max 0.36)  x1.33
+  tag_scan       n=512       fat_aos                       0.61 ns/op  (min 0.61, max 0.67)  x1.00
+  tag_scan       n=512       fixed_aos                     0.41 ns/op  (min 0.41, max 0.44)  x1.49
+  risk_scan      n=1024      fat_aos                       0.48 ns/op  (min 0.47, max 0.52)  x1.00
+  risk_scan      n=1024      fixed_aos                     0.44 ns/op  (min 0.44, max 0.47)  x1.08
+  risk_scan      n=1024      padded_aos                    0.33 ns/op  (min 0.33, max 0.36)  x1.45
+  risk_scan      n=1024      packed_aos                    0.39 ns/op  (min 0.39, max 0.41)  x1.23
+  risk_scan      n=1024      hot_only                      0.39 ns/op  (min 0.39, max 0.43)  x1.22
+  risk_scan      n=1024      soa                           0.36 ns/op  (min 0.35, max 0.39)  x1.34
+  tag_scan       n=1024      fat_aos                       0.61 ns/op  (min 0.61, max 0.69)  x1.00
+  tag_scan       n=1024      fixed_aos                     0.42 ns/op  (min 0.41, max 0.48)  x1.45
+  risk_scan      n=2048      fat_aos                       0.47 ns/op  (min 0.47, max 0.53)  x1.00
+  risk_scan      n=2048      fixed_aos                     0.45 ns/op  (min 0.44, max 0.47)  x1.06
+  risk_scan      n=2048      padded_aos                    0.31 ns/op  (min 0.31, max 0.34)  x1.52
+  risk_scan      n=2048      packed_aos                    0.38 ns/op  (min 0.38, max 0.39)  x1.24
+  risk_scan      n=2048      hot_only                      0.39 ns/op  (min 0.39, max 0.44)  x1.21
+  risk_scan      n=2048      soa                           0.40 ns/op  (min 0.39, max 0.45)  x1.19
+  tag_scan       n=2048      fat_aos                       0.63 ns/op  (min 0.62, max 0.67)  x1.00
+  tag_scan       n=2048      fixed_aos                     0.42 ns/op  (min 0.41, max 0.43)  x1.52
+  risk_scan      n=4096      fat_aos                       0.48 ns/op  (min 0.47, max 0.52)  x1.00
+  risk_scan      n=4096      fixed_aos                     0.46 ns/op  (min 0.46, max 0.52)  x1.05
+  risk_scan      n=4096      padded_aos                    0.30 ns/op  (min 0.29, max 0.40)  x1.60
+  risk_scan      n=4096      packed_aos                    0.39 ns/op  (min 0.38, max 0.40)  x1.25
+  risk_scan      n=4096      hot_only                      0.40 ns/op  (min 0.38, max 0.43)  x1.23
+  risk_scan      n=4096      soa                           0.41 ns/op  (min 0.39, max 0.49)  x1.18
+  tag_scan       n=4096      fat_aos                       0.62 ns/op  (min 0.62, max 0.65)  x1.00
+  tag_scan       n=4096      fixed_aos                     0.45 ns/op  (min 0.44, max 0.49)  x1.40
+  risk_scan      n=8192      fat_aos                       0.69 ns/op  (min 0.67, max 0.89)  x1.00
+  risk_scan      n=8192      fixed_aos                     0.48 ns/op  (min 0.45, max 0.55)  x1.45
+  risk_scan      n=8192      padded_aos                    0.28 ns/op  (min 0.28, max 0.33)  x2.46
+  risk_scan      n=8192      packed_aos                    0.39 ns/op  (min 0.38, max 0.49)  x1.78
+  risk_scan      n=8192      hot_only                      0.42 ns/op  (min 0.39, max 0.46)  x1.64
+  risk_scan      n=8192      soa                           0.38 ns/op  (min 0.37, max 0.41)  x1.83
+  tag_scan       n=8192      fat_aos                       0.71 ns/op  (min 0.71, max 0.76)  x1.00
+  tag_scan       n=8192      fixed_aos                     0.44 ns/op  (min 0.43, max 0.46)  x1.64
+  risk_scan      n=16384     fat_aos                       0.97 ns/op  (min 0.78, max 1.03)  x1.00
+  risk_scan      n=16384     fixed_aos                     0.70 ns/op  (min 0.69, max 0.75)  x1.38
+  risk_scan      n=16384     padded_aos                    0.27 ns/op  (min 0.27, max 0.27)  x3.61
+  risk_scan      n=16384     packed_aos                    0.36 ns/op  (min 0.34, max 0.40)  x2.67
+  risk_scan      n=16384     hot_only                      0.42 ns/op  (min 0.40, max 0.42)  x2.32
+  risk_scan      n=16384     soa                           0.36 ns/op  (min 0.36, max 0.41)  x2.67
+  tag_scan       n=16384     fat_aos                       0.87 ns/op  (min 0.87, max 0.90)  x1.00
+  tag_scan       n=16384     fixed_aos                     0.64 ns/op  (min 0.64, max 0.67)  x1.36
+  risk_scan      n=32768     fat_aos                       0.99 ns/op  (min 0.94, max 1.03)  x1.00
+  risk_scan      n=32768     fixed_aos                     0.68 ns/op  (min 0.67, max 0.74)  x1.45
+  risk_scan      n=32768     padded_aos                    0.31 ns/op  (min 0.31, max 0.34)  x3.21
+  risk_scan      n=32768     packed_aos                    0.30 ns/op  (min 0.29, max 0.33)  x3.32
+  risk_scan      n=32768     hot_only                      0.40 ns/op  (min 0.38, max 0.42)  x2.45
+  risk_scan      n=32768     soa                           0.36 ns/op  (min 0.36, max 0.39)  x2.75
+  tag_scan       n=32768     fat_aos                       0.87 ns/op  (min 0.87, max 0.93)  x1.00
+  tag_scan       n=32768     fixed_aos                     0.64 ns/op  (min 0.64, max 0.70)  x1.36
+  risk_scan      n=65536     fat_aos                       1.01 ns/op  (min 0.77, max 1.06)  x1.00
+  risk_scan      n=65536     fixed_aos                     0.70 ns/op  (min 0.68, max 0.72)  x1.43
+  risk_scan      n=65536     padded_aos                    0.34 ns/op  (min 0.32, max 0.36)  x2.94
+  risk_scan      n=65536     packed_aos                    0.30 ns/op  (min 0.30, max 0.40)  x3.31
+  risk_scan      n=65536     hot_only                      0.40 ns/op  (min 0.39, max 0.41)  x2.50
+  risk_scan      n=65536     soa                           0.36 ns/op  (min 0.36, max 0.39)  x2.80
+  tag_scan       n=65536     fat_aos                       0.92 ns/op  (min 0.90, max 0.98)  x1.00
+  tag_scan       n=65536     fixed_aos                     0.64 ns/op  (min 0.63, max 0.67)  x1.43
+  risk_scan      n=131072    fat_aos                       1.13 ns/op  (min 1.08, max 1.17)  x1.00
+  risk_scan      n=131072    fixed_aos                     0.71 ns/op  (min 0.70, max 0.76)  x1.59
+  risk_scan      n=131072    padded_aos                    0.33 ns/op  (min 0.33, max 0.36)  x3.41
+  risk_scan      n=131072    packed_aos                    0.44 ns/op  (min 0.42, max 0.48)  x2.59
+  risk_scan      n=131072    hot_only                      0.39 ns/op  (min 0.37, max 0.41)  x2.90
+  risk_scan      n=131072    soa                           0.36 ns/op  (min 0.36, max 0.40)  x3.10
+  tag_scan       n=131072    fat_aos                       1.16 ns/op  (min 1.13, max 1.20)  x1.00
+  tag_scan       n=131072    fixed_aos                     0.70 ns/op  (min 0.69, max 0.76)  x1.65
+  risk_scan      n=262144    fat_aos                       2.82 ns/op  (min 2.69, max 3.12)  x1.00
+  risk_scan      n=262144    fixed_aos                     0.79 ns/op  (min 0.76, max 0.89)  x3.56
+  risk_scan      n=262144    padded_aos                    0.34 ns/op  (min 0.32, max 0.39)  x8.24
+  risk_scan      n=262144    packed_aos                    0.41 ns/op  (min 0.40, max 0.45)  x6.84
+  risk_scan      n=262144    hot_only                      0.36 ns/op  (min 0.34, max 0.41)  x7.84
+  risk_scan      n=262144    soa                           0.40 ns/op  (min 0.39, max 0.41)  x7.10
+  tag_scan       n=262144    fat_aos                       2.41 ns/op  (min 2.25, max 2.77)  x1.00
+  tag_scan       n=262144    fixed_aos                     0.77 ns/op  (min 0.73, max 0.81)  x3.12
+  risk_scan      n=524288    fat_aos                       3.31 ns/op  (min 3.21, max 3.53)  x1.00
+  risk_scan      n=524288    fixed_aos                     1.45 ns/op  (min 1.42, max 1.61)  x2.29
+  risk_scan      n=524288    padded_aos                    0.40 ns/op  (min 0.36, max 0.46)  x8.28
+  risk_scan      n=524288    packed_aos                    0.43 ns/op  (min 0.42, max 0.47)  x7.64
+  risk_scan      n=524288    hot_only                      0.39 ns/op  (min 0.37, max 0.41)  x8.56
+  risk_scan      n=524288    soa                           0.38 ns/op  (min 0.38, max 0.40)  x8.65
+  tag_scan       n=524288    fat_aos                       4.41 ns/op  (min 3.81, max 4.85)  x1.00
+  tag_scan       n=524288    fixed_aos                     1.52 ns/op  (min 1.32, max 1.74)  x2.89
+  risk_scan      n=1048576   fat_aos                       3.84 ns/op  (min 3.79, max 4.04)  x1.00
+  risk_scan      n=1048576   fixed_aos                     2.06 ns/op  (min 2.04, max 2.13)  x1.86
+  risk_scan      n=1048576   padded_aos                    0.66 ns/op  (min 0.62, max 0.69)  x5.78
+  risk_scan      n=1048576   packed_aos                    0.47 ns/op  (min 0.45, max 0.52)  x8.10
+  risk_scan      n=1048576   hot_only                      0.41 ns/op  (min 0.40, max 0.46)  x9.35
+  risk_scan      n=1048576   soa                           0.39 ns/op  (min 0.38, max 0.42)  x9.95
+  tag_scan       n=1048576   fat_aos                       5.11 ns/op  (min 4.91, max 5.21)  x1.00
+  tag_scan       n=1048576   fixed_aos                     2.06 ns/op  (min 2.03, max 2.32)  x2.48
+  risk_scan      n=2097152   fat_aos                       3.75 ns/op  (min 3.66, max 3.88)  x1.00
+  risk_scan      n=2097152   fixed_aos                     2.07 ns/op  (min 2.02, max 2.24)  x1.81
+  risk_scan      n=2097152   padded_aos                    0.75 ns/op  (min 0.74, max 0.84)  x5.01
+  risk_scan      n=2097152   packed_aos                    0.52 ns/op  (min 0.49, max 0.58)  x7.17
+  risk_scan      n=2097152   hot_only                      0.39 ns/op  (min 0.38, max 0.41)  x9.57
+  risk_scan      n=2097152   soa                           0.39 ns/op  (min 0.38, max 0.40)  x9.71
+  tag_scan       n=2097152   fat_aos                       5.54 ns/op  (min 5.24, max 5.69)  x1.00
+  tag_scan       n=2097152   fixed_aos                     2.20 ns/op  (min 2.05, max 2.37)  x2.52
+  risk_scan      n=4194304   fat_aos                       3.74 ns/op  (min 3.60, max 3.87)  x1.00
+  risk_scan      n=4194304   fixed_aos                     2.04 ns/op  (min 2.03, max 2.19)  x1.83
+  risk_scan      n=4194304   padded_aos                    0.84 ns/op  (min 0.83, max 0.95)  x4.43
+  risk_scan      n=4194304   packed_aos                    0.52 ns/op  (min 0.49, max 0.61)  x7.14
+  risk_scan      n=4194304   hot_only                      0.40 ns/op  (min 0.39, max 0.46)  x9.35
+  risk_scan      n=4194304   soa                           0.39 ns/op  (min 0.39, max 0.42)  x9.55
+  tag_scan       n=4194304   fat_aos                       5.33 ns/op  (min 5.25, max 5.45)  x1.00
+  tag_scan       n=4194304   fixed_aos                     2.03 ns/op  (min 2.02, max 2.21)  x2.62
+  risk_scan      n=8388608   fat_aos                       3.63 ns/op  (min 3.60, max 3.84)  x1.00
+  risk_scan      n=8388608   fixed_aos                     2.05 ns/op  (min 2.02, max 2.13)  x1.77
+  risk_scan      n=8388608   padded_aos                    0.84 ns/op  (min 0.84, max 0.89)  x4.32
+  risk_scan      n=8388608   packed_aos                    0.52 ns/op  (min 0.51, max 0.59)  x6.93
+  risk_scan      n=8388608   hot_only                      0.40 ns/op  (min 0.39, max 0.43)  x8.97
+  risk_scan      n=8388608   soa                           0.39 ns/op  (min 0.39, max 0.44)  x9.29
+  tag_scan       n=8388608   fat_aos                       5.27 ns/op  (min 5.25, max 5.36)  x1.00
+  tag_scan       n=8388608   fixed_aos                     2.04 ns/op  (min 2.01, max 2.10)  x2.59
+[05] symbol key   sizeof(State)=24  sizeof(TickText)=40  sizeof(TickChar12)=24  sizeof(TickId)=16
+  uniform        n=10        std_map_string               22.01 ns/op  (min 21.90, max 22.63)  x1.00
+  uniform        n=10        unordered_map_string         12.26 ns/op  (min 12.17, max 12.57)  x1.80
+  uniform        n=10        unordered_map_char12          7.96 ns/op  (min 7.89, max 8.24)  x2.77
+  uniform        n=10        code_table                    4.45 ns/op  (min 4.41, max 4.89)  x4.95
+  uniform        n=10        interned_id                   1.15 ns/op  (min 1.14, max 1.58)  x19.09
+  skewed         n=10        std_map_string               18.86 ns/op  (min 18.81, max 20.03)  x1.00
+  skewed         n=10        unordered_map_string         15.90 ns/op  (min 15.85, max 16.67)  x1.19
+  skewed         n=10        unordered_map_char12          9.23 ns/op  (min 9.16, max 10.03)  x2.04
+  skewed         n=10        code_table                    4.44 ns/op  (min 4.41, max 4.82)  x4.25
+  skewed         n=10        interned_id                   1.18 ns/op  (min 1.17, max 1.37)  x16.05
+  uniform        n=100       std_map_string               41.40 ns/op  (min 40.93, max 42.35)  x1.00
+  uniform        n=100       unordered_map_string         12.86 ns/op  (min 12.78, max 13.43)  x3.22
+  uniform        n=100       unordered_map_char12          8.24 ns/op  (min 8.18, max 8.92)  x5.02
+  uniform        n=100       code_table                    4.60 ns/op  (min 4.58, max 4.78)  x9.01
+  uniform        n=100       interned_id                   1.09 ns/op  (min 1.08, max 1.22)  x37.99
+  skewed         n=100       std_map_string               38.81 ns/op  (min 38.03, max 39.57)  x1.00
+  skewed         n=100       unordered_map_string         12.37 ns/op  (min 12.20, max 12.84)  x3.14
+  skewed         n=100       unordered_map_char12         10.56 ns/op  (min 10.43, max 11.08)  x3.68
+  skewed         n=100       code_table                    4.61 ns/op  (min 4.55, max 4.86)  x8.42
+  skewed         n=100       interned_id                   1.17 ns/op  (min 1.13, max 1.35)  x33.11
+  uniform        n=1000      std_map_string               70.43 ns/op  (min 68.07, max 71.05)  x1.00
+  uniform        n=1000      unordered_map_string         15.77 ns/op  (min 15.16, max 16.78)  x4.47
+  uniform        n=1000      unordered_map_char12         11.20 ns/op  (min 10.89, max 11.98)  x6.29
+  uniform        n=1000      code_table                    5.67 ns/op  (min 5.33, max 6.46)  x12.42
+  uniform        n=1000      interned_id                   1.22 ns/op  (min 1.18, max 1.34)  x57.74
+  skewed         n=1000      std_map_string               60.29 ns/op  (min 58.99, max 60.91)  x1.00
+  skewed         n=1000      unordered_map_string         17.91 ns/op  (min 17.83, max 18.98)  x3.37
+  skewed         n=1000      unordered_map_char12         11.81 ns/op  (min 11.62, max 12.91)  x5.10
+  skewed         n=1000      code_table                    5.30 ns/op  (min 5.15, max 6.29)  x11.38
+  skewed         n=1000      interned_id                   1.18 ns/op  (min 1.17, max 1.58)  x51.04
+  uniform        n=4000      std_map_string               97.45 ns/op  (min 95.56, max 98.54)  x1.00
+  uniform        n=4000      unordered_map_string         17.24 ns/op  (min 16.84, max 18.03)  x5.65
+  uniform        n=4000      unordered_map_char12         12.32 ns/op  (min 12.20, max 12.67)  x7.91
+  uniform        n=4000      code_table                    6.34 ns/op  (min 6.07, max 7.01)  x15.37
+  uniform        n=4000      interned_id                   1.41 ns/op  (min 1.39, max 1.78)  x69.32
+  skewed         n=4000      std_map_string               85.50 ns/op  (min 83.65, max 85.92)  x1.00
+  skewed         n=4000      unordered_map_string         17.75 ns/op  (min 17.17, max 18.43)  x4.82
+  skewed         n=4000      unordered_map_char12         12.62 ns/op  (min 12.37, max 13.16)  x6.78
+  skewed         n=4000      code_table                    6.11 ns/op  (min 6.06, max 7.11)  x13.99
+  skewed         n=4000      interned_id                   1.38 ns/op  (min 1.37, max 1.67)  x61.76
+  uniform        n=100000    std_map_string              257.21 ns/op  (min 231.87, max 299.46)  x1.00
+  uniform        n=100000    unordered_map_string         38.46 ns/op  (min 36.10, max 44.04)  x6.69
+  uniform        n=100000    unordered_map_char12         23.07 ns/op  (min 22.17, max 30.12)  x11.15
+  uniform        n=100000    code_table                   12.84 ns/op  (min 12.15, max 14.45)  x20.03
+  uniform        n=100000    interned_id                   2.46 ns/op  (min 2.42, max 2.94)  x104.40
+  skewed         n=100000    std_map_string              241.73 ns/op  (min 215.35, max 334.33)  x1.00
+  skewed         n=100000    unordered_map_string         34.71 ns/op  (min 31.69, max 61.96)  x6.96
+  skewed         n=100000    unordered_map_char12         23.30 ns/op  (min 21.61, max 49.65)  x10.38
+  skewed         n=100000    code_table                   13.27 ns/op  (min 12.59, max 35.02)  x18.22
+  skewed         n=100000    interned_id                   2.27 ns/op  (min 2.21, max 2.39)  x106.56
+  uniform        n=1000000   std_map_string              849.78 ns/op  (min 810.00, max 879.75)  x1.00
+  uniform        n=1000000   unordered_map_string        139.34 ns/op  (min 129.10, max 155.89)  x6.10
+  uniform        n=1000000   unordered_map_char12         95.57 ns/op  (min 92.61, max 109.51)  x8.89
+  uniform        n=1000000   code_table                   30.70 ns/op  (min 24.40, max 33.72)  x27.68
+  uniform        n=1000000   interned_id                   4.12 ns/op  (min 3.65, max 4.77)  x206.32
+  skewed         n=1000000   std_map_string              768.79 ns/op  (min 743.48, max 803.32)  x1.00
+  skewed         n=1000000   unordered_map_string        130.67 ns/op  (min 124.78, max 145.21)  x5.88
+  skewed         n=1000000   unordered_map_char12         89.51 ns/op  (min 86.57, max 93.80)  x8.59
+  skewed         n=1000000   code_table                   26.89 ns/op  (min 23.08, max 29.84)  x28.59
+  skewed         n=1000000   interned_id                   3.78 ns/op  (min 3.68, max 4.49)  x203.15
+[06] parsing and formatting
+  fixed_field_to_int n=262144    string_stol                  12.92 ns/op  (min 12.80, max 15.27)  x1.00
+  fixed_field_to_int n=262144    memcpy_atoi                  11.73 ns/op  (min 11.61, max 13.54)  x1.10
+  fixed_field_to_int n=262144    from_chars                    4.70 ns/op  (min 4.61, max 4.79)  x2.75
+  fixed_field_to_int n=262144    fixed_loop                    3.85 ns/op  (min 3.80, max 4.00)  x3.35
+  build_order_message n=262144    string_append                77.79 ns/op  (min 76.24, max 83.90)  x1.00
+  build_order_message n=262144    snprintf_whole               76.69 ns/op  (min 74.36, max 81.37)  x1.01
+  build_order_message n=262144    patch_template               20.87 ns/op  (min 20.77, max 21.11)  x3.73
+  parse_order_line n=262144    istringstream_new           156.55 ns/op  (min 156.02, max 160.53)  x1.00
+  parse_order_line n=262144    istringstream_reuse         114.01 ns/op  (min 113.30, max 119.30)  x1.37
+  parse_order_line n=262144    sscanf                      119.80 ns/op  (min 118.96, max 120.87)  x1.31
+  parse_order_line n=262144    from_chars                   22.82 ns/op  (min 22.59, max 25.82)  x6.86
+  format_int     n=1         snprintf                     20.35 ns/op  (min 20.26, max 20.55)  x1.00
+  format_int     n=1         std_format                   28.93 ns/op  (min 28.33, max 30.13)  x0.70
+  format_int     n=1         std_format_to                21.89 ns/op  (min 21.77, max 24.09)  x0.93
+  format_int     n=1         std_to_string                 3.59 ns/op  (min 3.58, max 3.62)  x5.67
+  format_int     n=1         std_to_chars                  2.96 ns/op  (min 2.92, max 3.00)  x6.88
+  format_int     n=5         snprintf                     21.64 ns/op  (min 21.40, max 24.63)  x1.00
+  format_int     n=5         std_format                   33.49 ns/op  (min 33.18, max 35.33)  x0.65
+  format_int     n=5         std_format_to                24.76 ns/op  (min 24.39, max 25.61)  x0.87
+  format_int     n=5         std_to_string                 5.41 ns/op  (min 5.38, max 5.51)  x4.00
+  format_int     n=5         std_to_chars                  4.94 ns/op  (min 4.88, max 5.56)  x4.38
+  format_int     n=10        snprintf                     24.49 ns/op  (min 24.13, max 26.07)  x1.00
+  format_int     n=10        std_format                   34.00 ns/op  (min 33.63, max 35.23)  x0.72
+  format_int     n=10        std_format_to                26.50 ns/op  (min 26.26, max 29.24)  x0.92
+  format_int     n=10        std_to_string                 8.04 ns/op  (min 7.99, max 8.96)  x3.05
+  format_int     n=10        std_to_chars                  7.63 ns/op  (min 7.47, max 8.92)  x3.21
+  format_int     n=19        snprintf                     32.73 ns/op  (min 32.60, max 34.55)  x1.00
+  format_int     n=19        std_format                   40.62 ns/op  (min 40.50, max 42.54)  x0.81
+  format_int     n=19        std_format_to                31.05 ns/op  (min 30.93, max 32.96)  x1.05
+  format_int     n=19        std_to_string                19.98 ns/op  (min 19.88, max 21.63)  x1.64
+  format_int     n=19        std_to_chars                 13.48 ns/op  (min 13.40, max 14.48)  x2.43
+[08] end to end   generating 3000000 messages...
+  all 5 versions agree: 500 symbols, 397170 stored orders, state hash 11a2ee906ce5ac41
+    ACCEPT                        397170  (13.24%)
+    ACKED                         194221  (6.47%)
+    ACK_BAD_STATE                  91807  (3.06%)
+    ACK_UNKNOWN_ID                 14581  (0.49%)
+    BAD                            32037  (1.07%)
+    BAD_ID                          1719  (0.06%)
+    BAD_PRICE                       2076  (0.07%)
+    BAD_QTY                         2102  (0.07%)
+    BAD_SIDE                        2079  (0.07%)
+    CANCELED                      136614  (4.55%)
+    CANCEL_ALREADY_CANCELED        32313  (1.08%)
+    CANCEL_UNKNOWN_ID              10706  (0.36%)
+    DUP_ID                          4063  (0.14%)
+    NOTIONAL_LIMIT                  1117  (0.04%)
+    NO_MARKET_DATA                  2167  (0.07%)
+    OK                           2059195  (68.64%)
+    PRICE_BAND                      4524  (0.15%)
+    QTY_LIMIT                       2112  (0.07%)
+    SHIFT                           1032  (0.03%)
+    SPIKE                           8365  (0.28%)
+  v0_naive             154.1 ns/msg (min 153.1, max 157.0)  x1.00 vs v0  step +0.0 ns | batch p50 148.7  p99 224.9  max 1779.9
+  v1_from_chars         61.0 ns/msg (min 60.3, max 62.6)  x2.52 vs v0  step -93.1 ns | batch p50 58.6  p99 88.4  max 1701.5
+  v2_symbol_id          45.6 ns/msg (min 44.8, max 46.9)  x3.38 vs v0  step -15.4 ns | batch p50 43.5  p99 69.6  max 1264.3
+  v3_dense_orders       42.1 ns/msg (min 41.8, max 43.6)  x3.66 vs v0  step -3.5 ns | batch p50 40.5  p99 62.3  max 155.9
+  v4_enum_results       29.8 ns/msg (min 29.4, max 30.5)  x5.17 vs v0  step -12.3 ns | batch p50 28.9  p99 44.2  max 102.1
+[07] threads   pinned to cpu 2 and cpu 4   sizeof(Adjacent)=64  sizeof(Separated)=128
+  setup: 50000000 increments per thread (atomic fetch_add, relaxed); 4000000 queue messages, capacity 65536
+  false_sharing  one_thread_alone          1.28 ns/increment (min 1.25, max 1.29)
+  false_sharing  two_threads_same_line     8.65 ns/increment (min 7.80, max 9.03)
+  false_sharing  two_threads_alignas64     1.30 ns/increment (min 1.27, max 1.37)  x6.66 vs same_line
+  queue          mutex_queue            37.97 ns/msg (min 36.83, max 38.64)  = 26.3 M msg/s
+  queue          spsc_ring_same_line     3.27 ns/msg (min 3.14, max 3.47)  = 305.4 M msg/s  x11.60
+  queue          spsc_ring_alignas64     4.77 ns/msg (min 4.64, max 4.92)  = 209.5 M msg/s  x7.95
+  queue          spsc_ring_cached_idx    2.42 ns/msg (min 1.08, max 2.75)  = 412.9 M msg/s  x15.68
+
+===== ONLY="09 10" (2026-11-15 18:13:23 +0900) =====
+[09] ladder       generating 3000000 messages...
+  all 6 versions agree
+  shape: 100 symbols, 50 accounts, max id 2040086 | new 68.6%  cancel 31.4%  kill msgs 8
+         messages with a trade 19.3%, trades 1032252 (1.79 per trading message), kill canceled 95262
+         live orders p50 21846 (min 0, max 24021) | price levels p50 5654 (min 0, max 5799) | orders/level p50 3.9
+         stored orders at end 1973961, live at end 23994, event hash f34f9eea9b36e919, state hash c9769ae6ae494a92
+    NEW_FILLED          520586  (17.35%)
+    NEW_PARTIAL          57454  (1.92%)
+    NEW_RESTED         1395921  (46.53%)
+    REJ_KILL              7996  (0.27%)
+    REJ_DUP_ID           19893  (0.66%)
+    REJ_QTY              20380  (0.68%)
+    REJ_PRICE             8239  (0.27%)
+    REJ_NOTIONAL          5580  (0.19%)
+    REJ_BAND             20483  (0.68%)
+    REJ_POSITION          2081  (0.07%)
+    CANCEL_OK           813048  (27.10%)
+    CANCEL_UNKNOWN       14231  (0.47%)
+    CANCEL_FINISHED     114100  (3.80%)
+    KILL_ON                  4  (0.00%)
+    KILL_OFF                 4  (0.00%)
+  v0_naive               457.2 ns/msg (min 448.2, max 474.5)  x1.00 vs v0  step +0.0 ns | batch p50 419.9  p99 655.8  max 17286.0 (worst rep 18889.5)
+  v1_int_index           155.7 ns/msg (min 144.2, max 186.2)  x2.94 vs v0  step -301.5 ns | batch p50 127.9  p99 239.4  max 25252.8 (worst rep 27638.1)
+  v2_dense_orders         81.0 ns/msg (min 78.6, max 83.2)  x5.64 vs v0  step -74.7 ns | batch p50 75.9  p99 115.5  max 3954.5 (worst rep 4262.4)
+  v3_intrusive_queue      60.9 ns/msg (min 59.9, max 64.5)  x7.51 vs v0  step -20.1 ns | batch p50 53.3  p99 91.6  max 3850.0 (worst rep 4080.6)
+  v4_tick_array           36.1 ns/msg (min 34.5, max 39.7)  x12.65 vs v0  step -24.7 ns | batch p50 30.5  p99 53.0  max 3114.7 (worst rep 9795.4)
+  v5_live_list            38.1 ns/msg (min 35.2, max 42.7)  x12.00 vs v0  step +2.0 ns | batch p50 35.2  p99 63.3  max 1002.0 (worst rep 1383.9)
+[09] book_narrow  generating 2000000 messages...
+  all 6 versions agree
+  shape: 100 symbols, 50 accounts, max id 1328644 | new 67.0%  cancel 33.0%  kill msgs 0
+         messages with a trade 21.8%, trades 810988 (1.86 per trading message), kill canceled 0
+         live orders p50 28975 (min 2079, max 37392) | price levels p50 1023 (min 682, max 1057) | orders/level p50 28.5
+         stored orders at end 1287224, live at end 37355, event hash dbe48867afec0f8a, state hash 58629d58fea2e94c
+    NEW_FILLED          410385  (20.52%)
+    NEW_PARTIAL          26499  (1.32%)
+    NEW_RESTED          850340  (42.52%)
+    REJ_KILL                 0  (0.00%)
+    REJ_DUP_ID           12933  (0.65%)
+    REJ_QTY              13445  (0.67%)
+    REJ_PRICE             5474  (0.27%)
+    REJ_NOTIONAL          6685  (0.33%)
+    REJ_BAND             13409  (0.67%)
+    REJ_POSITION           831  (0.04%)
+    CANCEL_OK           431333  (21.57%)
+    CANCEL_UNKNOWN        7042  (0.35%)
+    CANCEL_FINISHED     221624  (11.08%)
+    KILL_ON                  0  (0.00%)
+    KILL_OFF                 0  (0.00%)
+  v0_naive               349.9 ns/msg (min 345.1, max 368.0)  x1.00 vs v0  step +0.0 ns | batch p50 342.4  p99 497.8  max 729.3 (worst rep 3561.4)
+  v1_int_index            98.2 ns/msg (min 95.5, max 101.2)  x3.56 vs v0  step -251.7 ns | batch p50 97.5  p99 144.8  max 238.6 (worst rep 246.0)
+  v2_dense_orders         52.0 ns/msg (min 50.8, max 56.6)  x6.73 vs v0  step -46.2 ns | batch p50 50.0  p99 80.0  max 156.4 (worst rep 203.9)
+  v3_intrusive_queue      40.2 ns/msg (min 39.4, max 41.9)  x8.71 vs v0  step -11.8 ns | batch p50 39.3  p99 61.1  max 116.2 (worst rep 187.4)
+  v4_tick_array           34.3 ns/msg (min 33.2, max 34.9)  x10.20 vs v0  step -5.9 ns | batch p50 33.0  p99 53.9  max 123.2 (worst rep 204.3)
+  v5_live_list            35.1 ns/msg (min 33.6, max 39.3)  x9.96 vs v0  step +0.8 ns | batch p50 34.2  p99 56.2  max 121.3 (worst rep 168.4)
+[09] book_wide    generating 2000000 messages...
+  all 6 versions agree
+  shape: 20 symbols, 500 accounts, max id 1382502 | new 69.7%  cancel 30.3%  kill msgs 0
+         messages with a trade 17.4%, trades 653932 (1.88 per trading message), kill canceled 0
+         live orders p50 104871 (min 2225, max 111762) | price levels p50 12145 (min 1863, max 12240) | orders/level p50 8.6
+         stored orders at end 1341954, live at end 111760, event hash 786a7aa6aa693c54, state hash 4155fbf304ed28ab
+    NEW_FILLED          328593  (16.43%)
+    NEW_PARTIAL          20021  (1.00%)
+    NEW_RESTED          993340  (49.67%)
+    REJ_KILL                 0  (0.00%)
+    REJ_DUP_ID           13527  (0.68%)
+    REJ_QTY              13928  (0.70%)
+    REJ_PRICE             5624  (0.28%)
+    REJ_NOTIONAL          5562  (0.28%)
+    REJ_BAND             13799  (0.69%)
+    REJ_POSITION             9  (0.00%)
+    CANCEL_OK           570024  (28.50%)
+    CANCEL_UNKNOWN        6028  (0.30%)
+    CANCEL_FINISHED      29545  (1.48%)
+    KILL_ON                  0  (0.00%)
+    KILL_OFF                 0  (0.00%)
+  v0_naive               463.8 ns/msg (min 455.4, max 490.0)  x1.00 vs v0  step +0.0 ns | batch p50 454.8  p99 677.1  max 862.2 (worst rep 3981.3)
+  v1_int_index           158.4 ns/msg (min 155.7, max 163.0)  x2.93 vs v0  step -305.4 ns | batch p50 157.9  p99 244.9  max 364.7 (worst rep 476.2)
+  v2_dense_orders        103.3 ns/msg (min 101.8, max 104.2)  x4.49 vs v0  step -55.1 ns | batch p50 101.2  p99 143.8  max 375.7 (worst rep 2439.1)
+  v3_intrusive_queue      78.0 ns/msg (min 73.6, max 89.6)  x5.95 vs v0  step -25.3 ns | batch p50 75.6  p99 110.5  max 3458.3 (worst rep 4044.5)
+  v4_tick_array           41.1 ns/msg (min 37.7, max 53.4)  x11.29 vs v0  step -36.9 ns | batch p50 40.0  p99 65.4  max 131.7 (worst rep 289.7)
+  v5_live_list            43.0 ns/msg (min 40.1, max 48.7)  x10.79 vs v0  step +1.9 ns | batch p50 43.7  p99 67.4  max 124.5 (worst rep 175.0)
+[09] kill switch: one Kill ON with 1000 live orders, varying finished orders in the store
+  finished    10000 (stored 11000):  v0_naive p50 246.2 us max 262.0 us  v2_dense_orders p50 46.3 us max 47.2 us  v5_live_list p50 50.3 us max 60.2 us
+  finished   100000 (stored 101000):  v0_naive p50 659.6 us max 681.7 us  v2_dense_orders p50 138.6 us max 143.3 us  v5_live_list p50 75.3 us max 91.6 us
+  finished  1000000 (stored 1001000):  v0_naive p50 4142.2 us max 4351.2 us  v2_dense_orders p50 1405.0 us max 1692.6 us  v5_live_list p50 130.9 us max 175.7 us
+  finished  4000000 (stored 4001000):  v0_naive p50 16144.6 us max 16718.6 us  v2_dense_orders p50 5471.1 us max 5915.8 us  v5_live_list p50 180.8 us max 191.5 us
+[10] gateway receive path
+  std::string: sizeof 32 bytes, inline (SSO) capacity 15 chars; bodies are 43/20/36 bytes
+  self-check passed: 6 versions x 13 chunk schedules (1 .. 65536 bytes, random), tail, 6 fatal headers
+    (small stream: 20000 messages, ok 19892 gap 3 duplicate 13 too_low 3 bad 89)
+  generating 2000000 messages...
+  stream: 78272582 bytes (78.3 MB), 2000000 messages, 39.14 bytes/msg
+    well-formed by type: new 895749  cancel 497655  fill 596641
+    outcomes: ok 1988532  gap 379  duplicate 1036  too_low 98  bad 9955
+  -- chunk_fixed 16 bytes (4892037 chunks)
+  g0_naive            135.1 ns/msg (min 132.1, max 137.0)  x1.00 vs g0  step    +0.0 ns      290 MB/s | batch p99 205.5  max 278.4
+  g1_view             102.2 ns/msg (min 101.4, max 105.1)  x1.32 vs g0  step   -32.9 ns      383 MB/s | batch p99 151.7  max 224.9
+  g2_from_chars        53.8 ns/msg (min 53.1, max 57.2)  x2.51 vs g0  step   -48.4 ns      728 MB/s | batch p99 78.1  max 133.4
+  g3_direct_chunk      59.4 ns/msg (min 58.6, max 63.9)  x2.27 vs g0  step    +5.6 ns      658 MB/s | batch p99 85.7  max 158.5
+  g4_fixed_digits      45.3 ns/msg (min 44.5, max 52.5)  x2.98 vs g0  step   -14.1 ns      863 MB/s | batch p99 68.0  max 131.4
+  g0x_erase_each      128.6 ns/msg (min 127.1, max 140.5)  x1.05 vs g0  vs g0    -6.5 ns      304 MB/s | batch p99 202.1  max 310.3
+  -- chunk_fixed 256 bytes (305753 chunks)
+  g0_naive            110.9 ns/msg (min 110.1, max 116.7)  x1.00 vs g0  step    +0.0 ns      353 MB/s | batch p99 176.0  max 231.3
+  g1_view              84.2 ns/msg (min 82.8, max 87.7)  x1.32 vs g0  step   -26.7 ns      465 MB/s | batch p99 128.4  max 213.0
+  g2_from_chars        36.9 ns/msg (min 36.7, max 37.5)  x3.00 vs g0  step   -47.3 ns     1060 MB/s | batch p99 57.5  max 93.3
+  g3_direct_chunk      38.3 ns/msg (min 37.9, max 39.6)  x2.89 vs g0  step    +1.4 ns     1021 MB/s | batch p99 59.8  max 115.3
+  g4_fixed_digits      28.1 ns/msg (min 27.6, max 29.7)  x3.94 vs g0  step   -10.2 ns     1391 MB/s | batch p99 41.7  max 98.1
+  g0x_erase_each      115.6 ns/msg (min 113.0, max 117.1)  x0.96 vs g0  vs g0    +4.7 ns      339 MB/s | batch p99 184.3  max 276.8
+  -- chunk_fixed 1460 bytes (53612 chunks)
+  g0_naive            114.1 ns/msg (min 113.0, max 128.6)  x1.00 vs g0  step    +0.0 ns      343 MB/s | batch p99 166.8  max 222.0
+  g1_view              84.1 ns/msg (min 83.0, max 85.8)  x1.36 vs g0  step   -30.0 ns      465 MB/s | batch p99 128.4  max 195.4
+  g2_from_chars        36.7 ns/msg (min 36.4, max 40.3)  x3.11 vs g0  step   -47.4 ns     1065 MB/s | batch p99 53.5  max 92.6
+  g3_direct_chunk      35.9 ns/msg (min 35.0, max 41.4)  x3.18 vs g0  step    -0.8 ns     1089 MB/s | batch p99 61.7  max 109.0
+  g4_fixed_digits      25.6 ns/msg (min 25.0, max 26.2)  x4.46 vs g0  step   -10.3 ns     1529 MB/s | batch p99 38.1  max 72.0
+  g0x_erase_each      125.8 ns/msg (min 123.8, max 127.5)  x0.91 vs g0  vs g0   +11.6 ns      311 MB/s | batch p99 203.0  max 253.5
+  -- chunk_fixed 65536 bytes (1195 chunks)
+  g0_naive            114.5 ns/msg (min 112.9, max 122.9)  x1.00 vs g0  step    +0.0 ns      342 MB/s | batch p99 170.7  max 245.8
+  g1_view              83.2 ns/msg (min 82.2, max 85.6)  x1.38 vs g0  step   -31.3 ns      470 MB/s | batch p99 123.9  max 155.1
+  g2_from_chars        36.1 ns/msg (min 35.7, max 41.6)  x3.17 vs g0  step   -47.1 ns     1084 MB/s | batch p99 55.6  max 77.6
+  g3_direct_chunk      34.9 ns/msg (min 34.3, max 36.9)  x3.28 vs g0  step    -1.2 ns     1120 MB/s | batch p99 51.2  max 90.2
+  g4_fixed_digits      25.3 ns/msg (min 24.4, max 27.0)  x4.53 vs g0  step    -9.7 ns     1548 MB/s | batch p99 39.2  max 63.2
+  g0x_erase_each      407.6 ns/msg (min 403.7, max 419.3)  x0.28 vs g0  vs g0  +293.2 ns       96 MB/s | batch p99 575.0  max 723.5
+  -- chunk_random 2920 bytes (53750 chunks)
+  g0_naive            114.9 ns/msg (min 112.6, max 117.9)  x1.00 vs g0  step    +0.0 ns      341 MB/s | batch p99 174.4  max 234.5
+  g1_view              83.1 ns/msg (min 82.0, max 85.2)  x1.38 vs g0  step   -31.8 ns      471 MB/s | batch p99 123.8  max 187.8
+  g2_from_chars        36.0 ns/msg (min 35.5, max 39.6)  x3.19 vs g0  step   -47.2 ns     1088 MB/s | batch p99 53.4  max 102.0
+  g3_direct_chunk      35.3 ns/msg (min 34.9, max 36.0)  x3.25 vs g0  step    -0.6 ns     1107 MB/s | batch p99 52.0  max 89.9
+  g4_fixed_digits      25.2 ns/msg (min 25.1, max 25.6)  x4.56 vs g0  step   -10.1 ns     1553 MB/s | batch p99 37.1  max 75.9
+  g0x_erase_each      125.9 ns/msg (min 124.6, max 137.9)  x0.91 vs g0  vs g0   +11.0 ns      311 MB/s | batch p99 179.9  max 270.6
+  -- ns/msg by chunk size (median)
+                          16       256      1460     65536   1..2920
+  g0_naive             135.1     110.9     114.1     114.5     114.9
+  g1_view              102.2      84.2      84.1      83.2      83.1
+  g2_from_chars         53.8      36.9      36.7      36.1      36.0
+  g3_direct_chunk       59.4      38.3      35.9      34.9      35.3
+  g4_fixed_digits       45.3      28.1      25.6      25.3      25.2
+  g0x_erase_each       128.6     115.6     125.8     407.6     125.9
+  -- cost split, g4, 1460-byte chunks
+  framing only          3.8 ns/msg (min 3.8, max 5.3)
+  full                 25.8 ns/msg (min 25.5, max 28.9)  -> seq + parse 22.0 ns/msg
