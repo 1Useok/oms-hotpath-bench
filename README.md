@@ -234,6 +234,7 @@ results/                    환경, run1/run2 원본 CSV와 로그, 요약표
 docs/concepts.md            캐시, 캐시 라인, 포인터 따라가기, 할당, false sharing 설명
 docs/results.md             실험별 전체 표와 해석
 docs/methodology.md         측정 구간 정의, 절차, 측정 조건
+order-latency-bench/        앞선 프로젝트: 거래소 주문 API 경로의 Python·C++ 구간별 지연 (별도 README)
 ```
 
 `bench/oms/`, `bench/match/`, `bench/gateway/`의 버전들은 앞 버전에서 한 가지만 바꾼 것이라, 두 파일을 나란히 놓고 비교하면 무엇이 달라졌는지 보입니다(예: `diff bench/oms/oms_v0_naive.hpp bench/oms/oms_v1_from_chars.hpp`).
@@ -243,7 +244,7 @@ docs/methodology.md         측정 구간 정의, 절차, 측정 조건
 - 실험 주제 가운데 여럿은 Yong-kyu H.가 블로그([downstack.github.io](https://downstack.github.io))와 LinkedIn 글에서 원리로 설명하거나 주장한 내용을 gcc/x86-64에서 직접 측정해 본 것입니다: 장중 `unordered_map` 삽입의 할당과 재해싱(실험 1), 문자열 필드와 고정 길이 필드(실험 4, 5), 고정 폭 필드 파싱과 주문 메시지 미리 만들기(실험 6), false sharing(실험 7).
 - 실험 6의 정수 → 글자 비교는 그의 글 [Two Digits at a Time](https://downstack.github.io/2026/07/25/two-digits-at-a-time.html)(Apple M4, clang/libc++)의 구성을 따랐고, 여기서는 x86-64, gcc/libstdc++의 값을 더했습니다.
 - 이 저장소의 숫자는 모두 제 PC에서 측정한 것이고, 그의 측정값은 옮기지 않았습니다. 해석이 틀렸다면 제 책임입니다.
-- 앞선 프로젝트: [order-latency-bench](https://github.com/1Useok/order-latency-bench)(Python과 C++ 주문 경로의 구간별 지연).
+- 앞선 프로젝트: [order-latency-bench](order-latency-bench/)(Python과 C++ 주문 경로의 구간별 지연). 이 저장소의 하위 폴더에 함께 두었습니다.
 
 ## 작성 방식
 
